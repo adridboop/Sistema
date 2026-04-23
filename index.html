@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adriana Sistema</title>
+
+<style>
+body{
+    margin:0;
+    background:#0D0D0D;
+    font-family:Consolas, Monaco, 'Courier New', monospace;
+    color:#FFFFFF;
+    overflow:hidden;
+}
+
+/* MATRIX */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* LOADING */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#0D0D0D;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:#00FF00;
+}
+
+/* MENU */
+.menu{ padding:20px; }
+
+.btn{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    border:1px solid #00FF00;
+    color:#00FF00;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#00FF00;
+    color:black;
+}
+
+/* VENTANAS */
+.window{
+    position:absolute;
+    top:80px;
+    left:100px;
+    width:580px;
+    background:#111;
+    border:2px solid #00FF00;
+    display:none;
+}
+
+.title{
+    background:#00FF00;
+    color:black;
+    padding:5px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.content{
+    padding:12px;
+    max-height:420px;
+    overflow:auto;
+    line-height:1.6;
+}
+
+/* COLORES */
+h2{ color:#FFFF00; }
+h3{ color:#00FFFF; }
+
+/* CAJAS */
+.box{
+    border:1px solid #FF00FF;
+    padding:10px;
+    margin:10px 0;
+    box-shadow:0 0 10px #FF00FF;
+}
+
+/* CODIGO */
+pre{
+    background:#000;
+    padding:8px;
+    color:#00FF00;
+    border-left:3px solid #00FFFF;
+}
+
+/* SCROLL */
+.content::-webkit-scrollbar{ width:6px; }
+.content::-webkit-scrollbar-thumb{ background:#00FF00; }
+
+/* IMAGEN */
+.imgTema{
+    width:100%;
+    max-width:500px;
+    display:block;
+    margin:15px auto;
+    border:2px solid #00FFFF;
+    box-shadow:0 0 15px #00FFFF;
+    opacity:0;
+    transform:scale(0.9);
+    transition:all 1s ease;
+}
+
+.imgTema.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.imgTema:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #FF00FF;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- LOADING -->
+<div id="loading">
+<h2>> Inicializando sistema...</h2>
+<p>> Cargando módulos...</p>
+</div>
+
+<!-- CONTENIDO -->
+<div id="main" style="display:none;">
+
+<div class="menu">
+<h1>> SISTEMA ADRIANA</h1>
+
+<div class="btn" onclick="openWin('t4')">4. Sintaxis y Tipos de Datos</div>
+<div class="btn" onclick="openWin('t5')">5. Estructuras de Control</div>
+<div class="btn" onclick="openWin('t6')">6. Paradigmas</div>
+</div>
+
+<!-- TEMA 4 -->
+<div class="window" id="t4">
+<div class="title"><span>Tema 4</span><span onclick="closeWin('t4')">X</span></div>
+<div class="content">
+
+<h2>4. Sintaxis y Tipos de Datos</h2>
+
+<!-- IMAGEN -->
+<img src="img/cubismo.png" alt="imagen sintaxis" class="imgTema" id="img4">
+
+<h3>4.1 Reglas básicas de sintaxis</h3>
+<p>La sintaxis es el conjunto de reglas que indican cómo escribir correctamente el código en un lenguaje de programación.</p>
+<p>Cada lenguaje tiene sus propias reglas (como gramática).</p>
+
+<ul>
+<li>Paréntesis ( )</li>
+<li>Llaves { }</li>
+<li>Punto y coma ;</li>
+</ul>
+
+<p>El orden de las instrucciones importa.</p>
+<p>Un error de sintaxis impide que el programa funcione.</p>
+
+<pre>
+print("Hola")   # correcto
+print Hola      # error de sintaxis
+</pre>
+
+<h3>4.2 Tipos de datos</h3>
+<p>Son los tipos de valores que puede almacenar una variable.</p>
+
+<ul>
+<li>Enteros (int): 5</li>
+<li>Flotantes (float): 3.14</li>
+<li>Cadenas (string): "Hola"</li>
+<li>Booleanos (bool): True / False</li>
+</ul>
+
+<p>Sirven para definir qué tipo de información se está manejando.</p>
+
+<h3>4.3 Palabras reservadas</h3>
+<ul>
+<li>if</li>
+<li>else</li>
+<li>while</li>
+<li>for</li>
+<li>return</li>
+</ul>
+
+<h3>4.4 Estructuras de datos</h3>
+<pre>
+lista = [1, 2, 3]
+(1, 2, 3)
+{"nombre": "Ana"}
+</pre>
+
+<h3>4.5 Entornos virtuales</h3>
+<p>Son espacios aislados donde se ejecuta un proyecto.</p>
+<p>Permiten instalar librerías sin afectar otros proyectos.</p>
+<p>Ayudan a evitar conflictos.</p>
+
+</div>
+</div>
+
+<!-- TEMA 5 -->
+<div class="window" id="t5">
+<div class="title"><span>Tema 5</span><span onclick="closeWin('t5')">X</span></div>
+<div class="content">
+
+<h2>5. Estructuras de Control y Funciones</h2>
+
+<h3>5.1 Sentencias de control</h3>
+<p>Permiten decidir el flujo del programa.</p>
+
+<h3>Secuencial</h3>
+<pre>
+a = 5
+b = 3
+print(a + b)
+</pre>
+
+<h3>Repetitiva</h3>
+<pre>
+for i in range(5):
+ print(i)
+</pre>
+
+<h3>Selectiva</h3>
+<pre>
+if x > 10:
+ print("Mayor")
+
+if x > 10:
+ if x < 20:
+  print("Entre 10 y 20")
+</pre>
+
+<h3>Funciones</h3>
+<pre>
+def sumar(a, b):
+ return a + b
+</pre>
+
+<h3>Archivos</h3>
+<pre>
+archivo = open("texto.txt", "w")
+archivo.write("Hola")
+archivo.close()
+</pre>
+
+</div>
+</div>
+
+<!-- TEMA 6 -->
+<div class="window" id="t6">
+<div class="title"><span>Tema 6</span><span onclick="closeWin('t6')">X</span></div>
+<div class="content">
+
+<h2>6. Paradigmas de Programación</h2>
+
+<h3>6.1 Programación estructurada</h3>
+<p>Organiza el código en pasos claros usando if, while y for.</p>
+
+<h3>6.2 Programación modular</h3>
+<p>Divide el programa en módulos.</p>
+
+<h3>6.3 Programación orientada a objetos</h3>
+<pre>
+class Persona:
+ def init(self, nombre):
+  self.nombre = nombre
+</pre>
+
+<h3>6.4 Ejemplo</h3>
+<ul>
+<li>POO → personajes</li>
+<li>Funciones → acciones</li>
+<li>Estructuras → decisiones</li>
+<li>Datos → vida, nivel</li>
+</ul>
+
+</div>
+</div>
+
+</div>
+
+<script>
+// LOADING
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("main").style.display="block";
+},2500);
+
+// EFECTO IMAGEN
+setTimeout(()=>{
+document.getElementById("img4").classList.add("show");
+},3500);
+
+// VENTANAS
+function openWin(id){ document.getElementById(id).style.display="block"; }
+function closeWin(id){ document.getElementById(id).style.display="none"; }
+
+// MATRIX
+let canvas=document.getElementById("matrix");
+let ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+let letras="101010101010";
+let size=14;
+let cols=canvas.width/size;
+let drops=[];
+
+for(let i=0;i<cols;i++) drops[i]=1;
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00FF00";
+ctx.font=size+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+let text=letras[Math.floor(Math.random()*letras.length)];
+ctx.fillText(text,i*size,drops[i]*size);
+
+if(drops[i]*size>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+}
+}
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
